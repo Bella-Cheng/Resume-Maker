@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from backend.routers import resume
+from backend.routers import resume_analysis
 
 app = FastAPI()
 
@@ -14,4 +14,4 @@ def read_root():
 def read_item(item_id: int, q: str | None = None):
     return {"item_id": item_id, "q": q}
 
-app.include_router(resume.router)
+app.include_router(resume_analysis.router)

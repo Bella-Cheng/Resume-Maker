@@ -3,11 +3,19 @@ from typing import Annotated
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from pypdf import PdfReader
 
+from backend.schemas.resume_analysis import ResumeAnalysisResponse
+from backend.services.gemini import analyze_resume_gemini
+
 router = APIRouter()
 
 
-@router.post("/resume-analysis", tags=["Resume Analysis"])
-async def analyze_resume(
+@router.post(
+    "/resume-analysis", 
+    tags=["Resume Analysis"],
+    response_model=ResumeAnalysisResponse,
+)
+    
+async def resume_analysis(
     # 表示必填
     file: Annotated[UploadFile, File(...)],
     # 表示非必填
@@ -29,10 +37,18 @@ async def analyze_resume(
 
         if text:
             resume_text += text + "\n"
+            
+    analysis = analyze_resume_gemini(
+        resume_text=resume_text,
+        target_position=target_position,
+    )
 
     #回傳給前端的資料
     return {
         "filename": file.filename,
         "target_position": target_position,
-        "resume_text": resume_text,
+        "score": analysis.score,
+        "overview": analysis.overview,
+        "scores": analysis.scores,
+        "issues": analysis.issues,
     }
