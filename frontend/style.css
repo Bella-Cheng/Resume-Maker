@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+    /* 主背景 */
+    --color-bg-dark-start: #100e0b;
+    --color-bg-dark-middle: #1b1712;
+    --color-bg-dark-end: #2a231a;
+
+    /* 介面背景 */
+    --color-surface: #f7f4ed;
+    --color-surface-white: #ffffff;
+    --color-surface-highlight: #eee3cf;
+
+    /* 主要文字 */
+    --color-text-primary: #1d1914;
+    --color-text-secondary: #756d62;
+    --color-text-on-dark: #f4efe5;
+    --color-text-on-dark-secondary: #b8ab9b;
+    --color-text-on-score: #ddd4c7;
+
+    /* 金色系 */
+    --color-gold-light: #e8d5ae;
+    --color-gold-middle: #d0af73;
+    --color-gold-dark: #b99155;
+    --color-gold-accent: #c7a66a;
+    --color-gold-text: #9a733e;
+    --color-gold-mobile: #f0dca8;
+
+    /* 邊框與進度條 */
+    --color-border: #d8cfc0;
+    --color-progress-track: #4b4135;
+
+    /* ATS 標籤 */
+    --color-ats-background: #f5ebcf;
+    --color-ats-text: #a8761b;
+
+    /* 可讀性與完成狀態 */
+    --color-success-background: #e6eadf;
+    --color-success-text: #71806a;
+
+    /* 常用漸層 */
+    --gradient-background: linear-gradient(
+      90deg,
+      var(--color-bg-dark-start) 0%,
+      var(--color-bg-dark-middle) 55%,
+      var(--color-bg-dark-end) 100%
+    );
+
+    --gradient-gold: linear-gradient(
+      90deg,
+      var(--color-gold-light) 0%,
+      var(--color-gold-middle) 40%,
+      var(--color-gold-dark) 100%
+    );
+
+    /* 陰影 */
+    --shadow-gold: 0 8px 20px rgb(82 56 28 / 25%);
+    --shadow-button: 0 4px 4px rgb(0 0 0 / 25%);
+}
