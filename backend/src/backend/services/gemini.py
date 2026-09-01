@@ -1,9 +1,7 @@
 from google import genai
 
-from backend.setting.setting import GEMINI_API_KEY
-
 from backend.schemas.resume_analysis import ResumeAnalysis
-
+from backend.setting.setting import GEMINI_API_KEY
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 

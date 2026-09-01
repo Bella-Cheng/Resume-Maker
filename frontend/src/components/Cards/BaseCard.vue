@@ -21,9 +21,10 @@
     </div>
     <BaseButton
       v-if="props.actionLabel"
-      class="mt-10"
+      class="mt-10 self-start"
       :label="props.actionLabel"
       :variant="props.buttonVariant"
+      @click="emit('action')"
     />
   </article>
 </template>
@@ -45,6 +46,8 @@ interface Props {
   buttonVariant?: ButtonVariant
 }
 
+const emit = defineEmits<{ action: [] }>()
+
 const props = withDefaults(defineProps<Props>(), {
   title: '',
   description: '',
@@ -56,7 +59,7 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const baseClasses = [
-  'min-h-[88px] max-w-[312px] rounded-3xl border border-border p-4',
+  'flex min-h-[88px] flex-col rounded-3xl border border-border p-4',
 ]
 
 const surfaceClasses: Record<CardSurface, string> = {
