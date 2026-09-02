@@ -1,9 +1,5 @@
-import axios from 'axios'
+import { api } from '@/api/axios'
 import type { ResumeAnalysisResponse } from '@/type/resumeAnalysis'
-
-const resumeAnalysisAPI = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL ?? '',
-})
 
 export async function postAnalyzeResumeFile(
   file: File,
@@ -16,10 +12,14 @@ export async function postAnalyzeResumeFile(
     formData.append('target_position', targetPosition)
   }
 
-  const { data } = await resumeAnalysisAPI.post<ResumeAnalysisResponse>(
-    '/resume-analysis',
-    formData,
-  )
-
-  return data
+  try {
+    const { data } = await api.post<ResumeAnalysisResponse>(
+      '/resume-analysis',
+      formData,
+    )
+    return data
+  } catch (err: unknown) {
+    console.error('postAnalyzeResumeFile err:', err)
+    throw err
+  }
 }
