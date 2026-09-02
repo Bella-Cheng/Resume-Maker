@@ -30,7 +30,7 @@ const baseClasses = [
 
 const shapeClasses: Record<BadgeShape, string[]> = {
   pill: [
-    'h-[26px] min-w-18 rounded-[13px] px-3',
+    'h-[26px] rounded-[13px] px-4',
     'text-[10px] leading-[1.45]',
   ],
   square: [

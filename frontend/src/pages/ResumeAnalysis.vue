@@ -33,7 +33,7 @@
       </div>
 
       <div class="grid items-start gap-4 md:gap-7 lg:grid-cols-[414px_minmax(0,1fr)]">
-        <section id="upload" class="h-[324px] overflow-hidden rounded-[20px] bg-surface p-[18px] md:h-auto md:overflow-visible md:rounded-[22px] md:p-6 lg:min-h-[690px]">
+        <section id="upload" class="overflow-hidden rounded-[20px] bg-surface p-[18px] md:h-auto md:overflow-visible md:rounded-[22px] md:p-6 lg:min-h-[690px]">
           <p class="hidden text-xs font-medium text-gold-text md:block">AI 履歷健檢</p>
           <h2 class="text-[22px] leading-[1.45] font-bold md:mt-2 md:text-[25px] lg:text-[30px]">
             <span class="md:hidden">上傳 PDF 履歷</span>
@@ -88,8 +88,8 @@
             {{ result.overview.title }}
           </h2>
 
-          <div class="mt-4 grid gap-[18px] md:mt-7 md:grid-cols-[220px_minmax(0,1fr)]">
-            <article class="score-card text-primary md:h-[174px] md:rounded-[20px] md:bg-primary md:px-[22px] md:py-[18px] md:text-white">
+          <div class="mt-4 grid gap-[18px] md:mt-7 md:items-stretch md:grid-cols-[220px_minmax(0,1fr)]">
+            <article class="score-card text-primary md:rounded-[20px] md:bg-primary md:px-[22px] md:py-[18px] md:text-white">
               <p class="text-xs font-medium">履歷競爭力</p>
               <div class="mt-2 flex items-end gap-2 md:mt-1">
                 <strong class="text-[38px] leading-none md:text-[44px]">{{ result.score }}</strong>
@@ -101,10 +101,10 @@
               <p class="mt-3 hidden text-[11px] text-on-score md:block">{{ scoreSummary }}</p>
             </article>
 
-            <article v-if="topIssue" class="hidden rounded-[18px] bg-surface-highlight p-[18px] md:block md:h-[174px]">
+            <article v-if="topIssue" class="hidden rounded-[18px] bg-surface-highlight p-[18px] md:block md:h-auto">
               <p class="text-[11px] font-bold text-gold-text">最值得先改</p>
               <h3 class="mt-3 text-lg font-bold">{{ topIssue.title }}</h3>
-              <p class="mt-2 line-clamp-2 text-xs leading-[1.45] text-secondary">{{ topIssue.description }}</p>
+              <p class="mt-2 text-xs leading-[1.45] text-secondary">{{ topIssue.description }}</p>
               <!-- <BaseButton class="mt-4" label="AI 幫我改寫" size="small" /> -->
             </article>
           </div>
@@ -137,19 +137,8 @@
       </div>
     </main>
 
-    <dialog ref="exampleDialog" class="m-auto w-[min(520px,calc(100%-32px))] rounded-2xl border border-border bg-surface p-0 text-primary backdrop:bg-black/60">
-      <div v-if="activeIssue" class="p-6">
-        <div class="flex items-start justify-between gap-4">
-          <h2 class="text-xl font-bold">{{ activeIssue.title }}</h2>
-          <button class="text-2xl leading-none" type="button" aria-label="關閉" @click="exampleDialog?.close()">×</button>
-        </div>
-        <div v-if="activeIssue.examples[0]" class="mt-5 space-y-4 text-sm">
-          <div><p class="font-bold text-secondary">修改前</p><p class="mt-1">{{ activeIssue.examples[0].original }}</p></div>
-          <div><p class="font-bold text-gold-text">修改後</p><p class="mt-1">{{ activeIssue.examples[0].improved }}</p></div>
-        </div>
-        <p v-else class="mt-5 text-sm text-secondary">目前沒有修改範例。</p>
-      </div>
-    </dialog>
+    <AnalysisLoading v-if="isLoading" />
+    <IssueExampleDialog ref="exampleDialog" :issue="activeIssue" @close="activeIssue = null" />
   </div>
 </template>
 
@@ -159,6 +148,8 @@ import { useRouter } from 'vue-router'
 import BaseBadges from '@/components/Badges/BaseBadges.vue'
 import BaseButton from '@/components/Button/BaseButton.vue'
 import BaseCard from '@/components/Cards/BaseCard.vue'
+import IssueExampleDialog from '@/components/Dialog/IssueExampleDialog.vue'
+import AnalysisLoading from '@/components/Loading/AnalysisLoading.vue'
 import { postAnalyzeResumeFile } from '@/api/resumeAnalysisAPI'
 import type { BadgeVariant } from '@/type/componentVariants'
 import type { Issue, ResumeAnalysisResponse } from '@/type/resumeAnalysis'
@@ -185,7 +176,7 @@ const DEMO_RESULT: ResumeAnalysisResponse = {
 
 const router = useRouter()
 const fileInput = ref<HTMLInputElement | null>(null)
-const exampleDialog = ref<HTMLDialogElement | null>(null)
+const exampleDialog = ref<InstanceType<typeof IssueExampleDialog> | null>(null)
 const selectedFile = ref<File | null>(null)
 const targetPosition = ref('')
 const analysis = ref<ResumeAnalysisResponse | null>(null)

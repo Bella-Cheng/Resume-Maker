@@ -9,19 +9,19 @@
       v-if="props.badgeLabel"
       :label="props.badgeLabel"
       :variant="props.badgeVariant"
-      class="mb-3"
+      class="mb-3 self-start"
     />
 
     <h3 class="text-lg leading-normal font-bold text-primary">
       <slot name="title">{{ props.title }}</slot>
     </h3>
 
-    <div class="mt-2 text-sm leading-normal font-normal text-secondary">
+    <div class="my-2 text-sm leading-normal font-normal text-secondary">
       <slot>{{ props.description }}</slot>
     </div>
     <BaseButton
       v-if="props.actionLabel"
-      class="mt-10 self-start"
+      class="mt-auto self-start"
       :label="props.actionLabel"
       :variant="props.buttonVariant"
       @click="emit('action')"
@@ -55,7 +55,7 @@ const props = withDefaults(defineProps<Props>(), {
   actionLabel: '',
   surface: 'white',
   badgeVariant: 'gold',
-  buttonVariant: 'primary',
+  buttonVariant: 'outline',
 })
 
 const baseClasses = [

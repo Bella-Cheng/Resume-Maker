@@ -37,7 +37,7 @@ const props = withDefaults(defineProps<Props>(), {
 const baseClasses = [
   'inline-flex items-center justify-center gap-2',
   'cursor-pointer',
-  'min-h-12 rounded-[14px] border px-6 py-3',
+  'rounded-[14px] border px-6 py-3',
   'text-[15px] leading-[1.5] font-medium text-primary',
   'transition duration-200',
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-text',
