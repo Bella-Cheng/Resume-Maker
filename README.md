@@ -3,8 +3,8 @@
 履歷光是一個 AI 履歷健檢工具。使用者可上傳 PDF 履歷並選填目標職缺，系統會擷取履歷文字、交由 Gemini 分析，再呈現整體競爭力分數、重點評分項目、優先改善建議，以及修改前後的內容範例。
 
 ## 實作結果
-[操作影片](https://youtu.be/Q_Htmq8vaPI)
-[部屬網站](https://resume-frontend-wsdy.onrender.com/)
+ - [操作影片](https://youtu.be/Q_Htmq8vaPI)
+ - [部屬網站](https://resume-frontend-wsdy.onrender.com/)
 
 ## 主要功能
 
